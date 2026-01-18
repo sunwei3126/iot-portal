@@ -96,7 +96,7 @@ export default function OverviewPage() {
                     borderRadius: '8px',
                     boxShadow: '0 4px 20px rgba(0, 0, 0, 0.3)',
                   }}
-                  formatter={(value: number) => [`${(value / 1000).toFixed(1)} kWh`, '能耗']}
+                  formatter={(value) => [`${((value as number) / 1000).toFixed(1)} kWh`, '能耗']}
                 />
                 <Line
                   type="monotone"

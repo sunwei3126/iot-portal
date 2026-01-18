@@ -335,3 +335,71 @@
     box-shadow: 0 0 0 3px var(--accent);
   }
 }
+
+/* CopilotKit Customization */
+
+/* Fix z-index to be above Leaflet map (usually 400-1000) */
+div[data-copilot-sidebar="true"],
+.copilot-sidebar {
+  z-index: 9999 !important;
+}
+
+/* Customize the trigger button */
+button[aria-label="Toggle Copilot"] {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border: 1px solid var(--accent) !important;
+  box-shadow: 0 0 10px -2px var(--primary), inset 0 0 5px rgba(255,255,255,0.2) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  width: 56px !important;
+  height: 56px !important;
+}
+
+button[aria-label="Toggle Copilot"]:hover {
+  background: var(--accent) !important;
+  box-shadow: 0 0 20px -2px var(--accent), inset 0 0 10px rgba(255,255,255,0.3) !important;
+  transform: scale(1.05) rotate(5deg);
+}
+
+button[aria-label="Toggle Copilot"]:active {
+  transform: scale(0.95);
+}
+
+/* Add a ripple/pulse effect */
+button[aria-label="Toggle Copilot"]::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  opacity: 0;
+  animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  z-index: -1;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Sidebar panel styling */
+.copilotkit-sidebar-content {
+  background: var(--card) !important;
+  backdrop-filter: blur(16px) !important;
+  border-left: 1px solid var(--accent) !important;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.5) !important;
+}
+
+/* Chat bubble styling */
+.copilotkit-message-user {
+  background: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+}
+
+.copilotkit-message-assistant {
+  background: var(--muted) !important;
+  border: 1px solid var(--border) !important;
+}
